@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>opaline arcana</title>
+  <style>
+    :root {
+      --ESTRELLAS_FONDO: url("https://lh3.googleusercontent.com/d/1YSMCNIVrGTJYZzWdexTn9kRnsxSDnHOz");
+
+      --morado-claro: #b255f5;
+      --morado-medio: #7e22ce;
+      --morado-oscuro: rgba(45, 16, 68, 0.88);
+      --borde-lila: #c084fc;
+      --texto: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #09030f;
+      background-image: var(--ESTRELLAS_FONDO);
+      background-repeat: repeat;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--texto);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .contenedor-principal {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .columna {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Estilo base de las cajas */
+    .caja {
+      background: var(--morado-oscuro);
+      border: 2px solid var(--borde-lila);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 12px rgba(178, 85, 245, 0.35);
+    }
+
+    .caja-header {
+      background: linear-gradient(90deg, var(--morado-claro), var(--morado-medio));
+      padding: 8px 14px;
+      font-weight: bold;
+      font-size: 15px;
+      border-bottom: 1px solid var(--borde-lila);
+    }
+
+    .caja-body {
+      padding: 14px;
+    }
+
+    /* Contenedores de imágenes */
+    .img-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(216, 180, 254, 0.65);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ===== PERFIL (IZQUIERDA) ===== */
+    .perfil-titulo {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+
+    .perfil-subtitulo {
+      font-size: 11px;
+      color: #e9d5ff;
+      margin-bottom: 12px;
+    }
+
+    .perfil-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .foto-perfil {
+      width: 145px;
+      height: 145px;
+      flex-shrink: 0;
+    }
+
+    .perfil-frase {
+      font-style: italic;
+      font-weight: bold;
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .perfil-edad {
+      font-size: 12px;
+      color: #f3e8ff;
+    }
+
+    /* ===== MI MEJOR AMIGA Y YO ===== */
+    .img-amiga {
+      width: 100%;
+      height: 185px;
+    }
+
+    /* ===== INTERESES ===== */
+    .tabla-intereses {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+    }
+
+    .tabla-intereses td {
+      background: #ffffff;
+      color: #2e1065;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+
+    .tabla-intereses td:first-child {
+      font-weight: bold;
+      width: 90px;
+      text-align: center;
+    }
+
+    /* ===== IMAGEN INFERIOR IZQUIERDA ===== */
+    .img-extra-izq {
+      width: 100%;
+      height: 190px;
+    }
+
+    /* ===== BANNER SUPERIOR (DERECHA) ===== */
+    .banner-alicornio {
+      background: linear-gradient(90deg, #9333ea, #c084fc, #9333ea);
+      border: 2px solid #e9d5ff;
+      border-radius: 10px;
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.5);
+    }
+
+    /* ===== ACERCA DE MI ===== */
+    .acerca-texto p {
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .acerca-texto ul {
+      list-style: disc;
+      margin-left: 18px;
+      line-height: 1.6;
+    }
+
+    /* ===== ESPACIO DE AMIGOS ===== */
+    .grid-amigos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .amigo-card {
+      text-align: center;
+    }
+
+    .amigo-foto {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      margin-bottom: 6px;
+    }
+
+    .amigo-nombre {
+      font-size: 12px;
+      color: #f3e8ff;
+    }
+
+    /* ===== COMENTARIOS ===== */
+    .comentarios-meta {
+      font-size: 12px;
+      margin-bottom: 12px;
+      color: #f3e8ff;
+    }
+
+    .comentario-item {
+      display: flex;
+      gap: 14px;
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      border-radius: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .comentario-avatar {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+    }
+
+    .comentario-contenido {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .comentario-autor {
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .comentario-texto {
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .contenedor-principal {
+        grid-template-columns: 1fr;
+      }
+      .grid-amigos {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor-principal">
+
+    <!-- ================= COLUMNA IZQUIERDA ================= -->
+    <div class="columna">
+
+      <!-- Perfil principal -->
+      <div class="caja">
+        <div class="caja-body">
+          <div class="perfil-titulo">opaline arcana 👑</div>
+          <div class="perfil-subtitulo">creado por (crisalis tiene razon btw)</div>
+
+          <div class="perfil-top">
+            <div class="img-box foto-perfil">
+              <img src="https://lh3.googleusercontent.com/d/1m3_6fTFBVMghXkVpvrQTD0TzlEE_UXNO" alt="Opaline Arcana">
+            </div>
+            <div>
+              <div class="perfil-frase">"Un futuro más brillante para la alicornio real." ✦</div>
+              <div class="perfil-edad">1000 años de edad</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mi mejor amiga y yo -->
+      <div class="caja">
+        <div class="caja-header">mi mejor amiga y yo</div>
+        <div class="caja-body">
+          <div class="img-box img-amiga">
+            <img src="https://lh3.googleusercontent.com/d/1ZEFEYEyaNzXd-6YYOn9nTSe4QPSYk6Kx" alt="Mi mejor amiga y yo">
+          </div>
+        </div>
+      </div>
+
+      <!-- Intereses de opaline -->
+      <div class="caja">
+        <div class="caja-header">Intereses de opaline</div>
+        <div class="caja-body" style="padding: 8px;">
+          <table class="tabla-intereses">
+            <tr>
+              <td>General</td>
+              <td>me gusta la musica hermosa, menos que eso no es posible</td>
+            </tr>
+            <tr>
+              <td>Música</td>
+              <td>pop, rock, rock pop y opera</td>
+            </tr>
+            <tr>
+              <td>Películas</td>
+              <td>las de equestria girls, las peliculas de mlp y la saga de resident evil</td>
+            </tr>
+            <tr>
+              <td>Televisión</td>
+              <td>el canal de boomerang y discovery kids</td>
+            </tr>
+            <tr>
+              <td>Libros</td>
+              <td>la metamorfosis, el proceso, los reyes de julio cortazar, imaginaria</td>
+            </tr>
+            <tr>
+              <td>Héroes</td>
+              <td>opaline, crisalis, svengallop, cozy glow, pony aria, rarity ♡</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Imagen inferior izquierda -->
+      <div class="caja">
+        <div class="caja-body" style="padding: 8px;">
+          <div class="img-box img-extra-izq">
+            <img src="https://lh3.googleusercontent.com/d/1RrgQf3ugvz8jhshhh5iaM9i7Aq2PUZnY" alt="Imagen extra izquierda">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= COLUMNA DERECHA ================= -->
+    <div class="columna">
+
+      <!-- Banner superior -->
+      <div class="banner-alicornio">
+        ✦ soy la verdadera alicornio ♡ ✦
+      </div>
+
+      <!-- Acerca de mi -->
+      <div class="caja">
+        <div class="caja-header">Acerca de mi</div>
+        <div class="caja-body acerca-texto">
+          <p><strong>Sobre mí:</strong><br>
+          ¡Hola! Soy opaline, fan de My Little Pony G5.<br>
+          Me encanta la magia, las gold berrys y el fuego de dragon. ✦ ♡</p>
+
+          <p><strong>Yo:</strong></p>
+          <ul>
+            <li>1000 años</li>
+            <li>grandiosa, poderosa y amable</li>
+            <li>Me gusta gobernar, escuchar música y ver MLP.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Espacio de amigos de opaline -->
+      <div class="caja">
+        <div class="caja-header">Espacio de amigos de opaline</div>
+        <div class="caja-body">
+          <div class="grid-amigos">
+
+            <div class="amigo-card">
+              <div class="img-box amigo-foto">
+                <img src="https://lh3.googleusercontent.com/d/1cmmhOidt_8xlJWX87dR5K8OxpTOimQ3D" alt="cozy glow">
+              </div>
+              <div class="amigo-nombre">cozy glow</div>
+            </div>
+
+            <div class="amigo-card">
+              <div class="img-box amigo-foto">
+                <img src="https://lh3.googleusercontent.com/d/1_8StmMj1EN2jU_Lg8C1EVvxYpSYJgvPz" alt="aria pony">
+              </div>
+              <div class="amigo-nombre">aria pony</div>
+            </div>
+
+            <div class="amigo-card">
+              <div class="img-box amigo-foto">
+                <img src="https://lh3.googleusercontent.com/d/13DbaaETEFXLTviqvGdG8ZCJShGcZjyWy" alt="queen crisalis">
+              </div>
+              <div class="amigo-nombre">queen crisalis</div>
+            </div>
+
+            <div class="amigo-card">
+              <div class="img-box amigo-foto">
+                <img src="https://lh3.googleusercontent.com/d/1uxnjVtlo0TCchCldbLWr_FBH_UIEwhpf" alt="luna">
+              </div>
+              <div class="amigo-nombre">luna</div>
+            </div>
+
+            <div class="amigo-card">
+              <div class="img-box amigo-foto">
+                <img src="https://lh3.googleusercontent.com/d/19cJl__0bshw7xxx_Q1fEBubaeCKZx_xl" alt="rarity">
+              </div>
+              <div class="amigo-nombre">rarity</div>
+            </div>
+
+            <div class="amigo-card">
+              <div class="img-box amigo-foto">
+                <img src="https://lh3.googleusercontent.com/d/1bEDaq-6eCqDVOvxzHCx5y09WCYp7FLLc" alt="mi princesa misty">
+              </div>
+              <div class="amigo-nombre">mi princesa misty</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Comentarios de amigos de opaline -->
+      <div class="caja">
+        <div class="caja-header">Comentarios de amigos de opaline</div>
+        <div class="caja-body">
+          <div class="comentarios-meta">
+            Mostrando 1 de 1 comentarios
+          </div>
+
+          <div class="comentario-item">
+            <div class="img-box comentario-avatar">
+              <img src="https://lh3.googleusercontent.com/d/1dXm-Yv3zeFDnAULLigCWxbLnHldW-QZ1" alt="pinkiepie">
+            </div>
+            <div class="comentario-contenido">
+              <div class="comentario-autor">pinkiepie</div>
+              <div class="comentario-texto">¡Eres increíble! ♡</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
